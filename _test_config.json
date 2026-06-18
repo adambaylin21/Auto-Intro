@@ -1,0 +1,25 @@
+{
+  "templates": {
+    "trans_test": {
+      "name": "trans_test",
+      "background_image": "data/images/trans_test.png",
+      "canvas": {
+        "width": 400,
+        "height": 400
+      },
+      "text": {
+        "x": 960,
+        "y": 540,
+        "x_align": "center",
+        "y_align": "middle",
+        "font": "DejaVuSans-Bold",
+        "size": 72,
+        "color": "#FFFFFF",
+        "max_width": 1600,
+        "line_height": 1.2
+      },
+      "created_at": "2026-06-17T15:43:29Z",
+      "updated_at": "2026-06-17T15:43:29Z"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auto Intro</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🎬</span> Auto Intro</div>
+    <span class="spacer"></span>
+    <a href="/docs" target="_blank"><button class="ghost">API docs</button></a>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h2>Templates</h2>
+        <div class="sub">Tạo khung ảnh, thêm text, render hàng loạt</div>
+      </div>
+      <button class="primary" id="btn-new">+ Tạo template mới</button>
+    </div>
+
+    <div id="alert"></div>
+
+    <div id="grid" class="template-grid"></div>
+
+    <div id="empty" class="empty" style="display: none;">
+      <div class="icon">📭</div>
+      <p>Chưa có template nào.<br>Tạo template đầu tiên bằng nút <strong>+ Tạo template mới</strong>.</p>
+    </div>
+  </main>
+
+  <div id="modal" class="modal-overlay" style="display: none;">
+    <div class="modal">
+      <h3>Tạo template mới</h3>
+      <div class="field">
+        <label>Tên template</label>
+        <input type="text" id="new-name" placeholder="intro_quote" autocomplete="off">
+        <div class="hint">Chữ thường, số, gạch dưới — tối đa 32 ký tự</div>
+      </div>
+      <div class="field">
+        <label>Ảnh nền</label>
+        <input type="file" id="new-image" accept="image/png,image/jpeg,image/webp,image/bmp">
+        <div class="hint">PNG / JPG / WebP / BMP — tối đa 25 MB</div>
+      </div>
+      <div id="modal-error" class="alert error" style="display: none;"></div>
+      <div class="actions">
+        <button class="ghost" id="modal-cancel">Huỷ</button>
+        <button class="primary" id="modal-create">Tạo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/list.js"></script>
+</body>
+</html>

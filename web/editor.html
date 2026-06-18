@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Editor — Auto Intro</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">🎬</span> Auto Intro</div>
+    <button class="ghost" onclick="location.href='/'">← Templates</button>
+    <h1 id="title">Editor</h1>
+    <span class="spacer"></span>
+    <span id="status"></span>
+    <button class="primary" id="btn-save">💾 Save</button>
+    <button class="danger" id="btn-delete">Xoá</button>
+  </header>
+
+  <div id="alert"></div>
+
+  <div class="editor-layout">
+    <aside class="sidebar">
+      <div class="section">
+        <h3>Văn bản xem trước</h3>
+        <div class="field">
+          <textarea id="sample-text" rows="3">Xin chào thế giới!</textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Font &amp; kích thước</h3>
+        <div class="field">
+          <label>Font</label>
+          <select id="font-select"></select>
+        </div>
+        <div class="field row">
+          <div>
+            <label>Cỡ chữ (px)</label>
+            <input type="number" id="size" min="8" max="2000" step="1">
+          </div>
+          <div>
+            <label>Chiều cao dòng</label>
+            <input type="number" id="line-height" min="0.5" max="5" step="0.05">
+          </div>
+        </div>
+        <div class="field">
+          <label>Màu chữ</label>
+          <div class="color-row">
+            <input type="color" id="color">
+            <input type="text" id="color-hex" maxlength="7" spellcheck="false">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Căn lề</h3>
+        <div class="field">
+          <label>Chiều ngang</label>
+          <div class="segmented" id="x-align">
+            <button data-value="left">Trái</button>
+            <button data-value="center">Giữa</button>
+            <button data-value="right">Phải</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Chiều dọc</label>
+          <div class="segmented" id="y-align">
+            <button data-value="top">Trên</button>
+            <button data-value="middle">Giữa</button>
+            <button data-value="bottom">Dưới</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Vị trí &amp; khối text</h3>
+        <div class="field row">
+          <div>
+            <label>X (kéo thả trên canvas)</label>
+            <input type="number" id="x" min="0">
+          </div>
+          <div>
+            <label>Y</label>
+            <input type="number" id="y" min="0">
+          </div>
+        </div>
+        <div class="field">
+          <label>Chiều rộng tối đa (px)</label>
+          <input type="number" id="max-width" min="0" step="10">
+          <div class="hint">0 = không tự xuống dòng</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Ảnh nền</h3>
+        <div class="field">
+          <input type="file" id="bg-upload" accept="image/png,image/jpeg,image/webp,image/bmp">
+          <div class="hint">Để trống để giữ nguyên. Áp dụng khi bấm Save.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Render hàng loạt</h3>
+        <div class="field">
+          <textarea id="batch-texts" rows="4" placeholder="Mỗi dòng là một text để render"></textarea>
+        </div>
+        <button id="btn-batch" style="width: 100%;">⚡ Render tất cả</button>
+        <div id="batch-results" class="batch-results" style="display: none;">
+          <ul></ul>
+        </div>
+      </div>
+    </aside>
+
+    <div class="canvas-area">
+      <div class="canvas-toolbar">
+        <button id="btn-preview">👁 Render preview</button>
+        <span class="grow"></span>
+        <span class="dims-pill">Canvas: <span id="canvas-size">-</span></span>
+      </div>
+      <div class="stage" id="stage">
+        <div class="placeholder" id="placeholder" style="display: none;">
+          <div class="icon">🖼️</div>
+          <h3>Chưa có ảnh nền</h3>
+          <p>Chọn ảnh nền ở sidebar và bấm <strong>Save</strong>.</p>
+        </div>
+        <div class="stage-frame" id="frame" style="display: none;">
+          <img class="bg" id="bg" alt="" style="display:none;">
+          <div class="text-overlay" id="overlay"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/editor.js"></script>
+</body>
+</html>
