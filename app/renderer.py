@@ -110,12 +110,15 @@ class Renderer:
         canvas_w = template.canvas.width
         canvas_h = template.canvas.height
         if bg.size != (canvas_w, canvas_h):
-            bg = bg.resize((canvas_w, canvas_h), Image.LANCZOS)
+           bg = bg.resize((canvas_w, canvas_h), Image.LANCZOS)
 
         # Load font
         font_path = _resolve_font_path(self.store, template.text.font)
         font = ImageFont.truetype(str(font_path), template.text.size)
         color = _color_to_rgba(template.text.color)
+
+        if template.text.uppercase:
+            text = text.upper()
 
         # Wrap text
         lines = _wrap_text(text, font, template.text.max_width)

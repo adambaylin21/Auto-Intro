@@ -32,6 +32,7 @@ class TextConfig(BaseModel):
     color: str = "#FFFFFF"
     max_width: int = Field(ge=0, le=8000, default=1600)
     line_height: float = Field(gt=0.1, le=5.0, default=1.2)
+    uppercase: bool = False
 
     @field_validator("color")
     @classmethod

@@ -248,6 +248,9 @@ label {
 .sidebar .row { display: flex; gap: 10px; align-items: flex-end; }
 .sidebar .row > div { flex: 1; min-width: 0; }
 .sidebar .hint { font-size: 11px; color: var(--text-faint); margin-top: 5px; }
+.sidebar .checkbox-row { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+.sidebar .checkbox-row input { width: 16px; height: 16px; cursor: pointer; margin: 0; }
+.sidebar .checkbox-row span { font-size: 13px; color: var(--text-dim); }
 
 /* ----- canvas area ----- */
 .canvas-area {

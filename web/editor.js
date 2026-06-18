@@ -17,6 +17,7 @@
     lineHeight: $('line-height'),
     color: $('color'),
     colorHex: $('color-hex'),
+    uppercase: $('uppercase'),
     xAlign: $('x-align'),
     yAlign: $('y-align'),
     x: $('x'),
@@ -91,9 +92,10 @@
     els.font.value = t.font;
     els.size.value = t.size;
     els.lineHeight.value = t.line_height;
-    els.color.value = t.color;
-    els.colorHex.value = t.color;
-    setSegActive(els.xAlign, t.x_align);
+   els.color.value = t.color;
+   els.colorHex.value = t.color;
+    els.uppercase.checked = !!t.uppercase;
+   setSegActive(els.xAlign, t.x_align);
     setSegActive(els.yAlign, t.y_align);
     els.x.value = t.x;
     els.y.value = t.y;
@@ -194,8 +196,9 @@
     els.overlay.style.textAlign = t.x_align;
     els.overlay.style.wordBreak = t.max_width > 0 ? 'break-word' : 'normal';
     els.overlay.style.whiteSpace = t.max_width > 0 ? 'pre-wrap' : 'pre';
-    els.overlay.textContent = els.sampleText.value || ' ';
-  }
+   els.overlay.textContent = els.sampleText.value || ' ';
+    els.overlay.style.textTransform = t.uppercase ? 'uppercase' : 'none';
+ }
 
   function isBoldFamily(n) { return /bold/i.test(n); }
   function isItalicFamily(n) { return /italic|oblique/i.test(n); }
@@ -248,9 +251,11 @@
       if (/^#[0-9A-F]{6}$/.test(v)) {
         template.text.color = v; els.color.value = v; updateOverlay(); scheduleAutoSave();
       } else { els.colorHex.value = template.text.color; }
-    });
+   });
 
-    for (const b of els.xAlign.querySelectorAll('button')) {
+    els.uppercase.addEventListener('change', () => { template.text.uppercase = els.uppercase.checked; updateOverlay(); scheduleAutoSave(); });
+
+   for (const b of els.xAlign.querySelectorAll('button')) {
       b.addEventListener('click', () => {
         template.text.x_align = b.dataset.value;
         setSegActive(els.xAlign, b.dataset.value);
