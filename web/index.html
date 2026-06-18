@@ -3,12 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auto Intro</title>
+  <title>Auto Intro — Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="logo">🎬</span> Auto Intro</div>
+    <div class="brand">
+      <span class="logo">A</span>
+      <span>Auto Intro <span style="color: var(--text-faint); font-weight: 500; font-size: 12px; margin-left: 6px; padding: 2px 8px; background: var(--surface-2); border-radius: 20px; border: 1px solid var(--border);">Studio</span></span>
+    </div>
     <span class="spacer"></span>
     <a href="/docs" target="_blank"><button class="ghost">API docs</button></a>
   </header>
@@ -17,9 +23,12 @@
     <div class="page-head">
       <div>
         <h2>Templates</h2>
-        <div class="sub">Tạo khung ảnh, thêm text, render hàng loạt</div>
+        <div class="sub">Thiết kế khung ảnh, tinh chỉnh text, render hàng loạt qua REST API.</div>
       </div>
-      <button class="primary" id="btn-new">+ Tạo template mới</button>
+      <button class="primary" id="btn-new">
+        <span style="font-size: 16px; line-height: 1;">+</span>
+        Tạo template mới
+      </button>
     </div>
 
     <div id="alert"></div>
@@ -27,8 +36,8 @@
     <div id="grid" class="template-grid"></div>
 
     <div id="empty" class="empty" style="display: none;">
-      <div class="icon">📭</div>
-      <p>Chưa có template nào.<br>Tạo template đầu tiên bằng nút <strong>+ Tạo template mới</strong>.</p>
+      <div class="icon">🪄</div>
+      <p>Chưa có template nào.<br>Tạo template đầu tiên bằng nút <strong>Tạo template mới</strong>.</p>
     </div>
   </main>
 

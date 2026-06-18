@@ -29,8 +29,10 @@
       card.innerHTML = `
         <div class="thumb" style="background-image: url('/files/${t.background_image}')"></div>
         <div class="meta">
-          <div class="name">${escapeHtml(t.name)}</div>
-          <div class="dims">${t.canvas.width}×${t.canvas.height}px</div>
+          <div class="meta-row">
+            <div class="name">${escapeHtml(t.name)}</div>
+            <div class="dims">${t.canvas.width}×${t.canvas.height}px</div>
+          </div>
           <div class="actions">
             <a href="/editor?name=${encodeURIComponent(t.name)}"><button>Edit</button></a>
             <button data-action="render" data-name="${escapeHtml(t.name)}">Render</button>
